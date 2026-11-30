@@ -683,7 +683,7 @@ function drawClock(p, hurry){
 
 // 지금 재생 위치에 맞는 자막 보여주기
 let lastCue = null;
-const WALK_RATE = 1.4;   // 걷기 쪽 영상 배속
+const WALK_RATE = 2;     // 걷기 쪽 영상 배속 (팀 피드백: 1.4배는 루즈해서 2배로)
 let typeTimer = null;
 function renderSub(){
   const cues = S(cur).cues || [];
