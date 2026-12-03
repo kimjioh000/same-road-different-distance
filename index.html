@@ -419,6 +419,48 @@ h2{font-size:clamp(28px,4vw,48px);line-height:1.3;margin:0;text-shadow:2px 0 0 #
 #ov.choice .panel:not(.play){top:calc(var(--fy) + var(--fh) * .58);bottom:auto}
 .win.talk{bottom:auto;top:42%}
 .win.talk:not(.up){transform:translateY(80vh)}
+
+/* ══ 모바일 ══ */
+/* 세로 화면: 영상 틀을 위쪽에 꽉 차게, 장소·시계는 틀 위 하늘에, 대화창·선택창은 틀 아래 (영상 안 가림) */
+@media (max-aspect-ratio:4/5){
+  .art16{width:min(max(100%,calc(100vh * 16 / 9)),220vw)}
+  #stage{--fw:100vw;--fy:calc(18vh + 20px)}
+  #clock{top:calc(var(--fy) - 76px);right:3vw}
+  #loc{top:calc(var(--fy) - 76px);left:3vw;max-width:calc(94vw - 190px)}
+  #loc i{white-space:nowrap}
+  .copy{display:none}
+  #loc b{padding-left:6px}
+  #clock .t{font-size:24px}#clock .r{font-size:12px!important}
+  #loc b,#loc i{font-size:13px!important}
+  #sub{left:3vw;width:94vw;top:calc(var(--fy) + var(--fh) + 92px)}
+  #sub span{padding:16px 18px 22px;font-size:16px;line-height:1.6;min-height:96px}
+  #sub .face{top:-74px;left:8px}
+  #sub em{left:84px}
+  #ov.choice .panel:not(.play){left:3vw;width:94vw;top:calc(var(--fy) + var(--fh) + 40px);bottom:auto}
+  #ov.choice .win{padding:20px 16px 16px}
+  #ov.choice .opt{padding:10px 12px 11px 40px!important}
+  #wait{top:calc(var(--fy) + var(--fh) * .3)}
+}
+/* 가로로 눕힌 폰 (세로 길이가 짧음): 틀을 줄이고 대화창은 틀 아래쪽에, 글씨·창 크기 줄임 */
+@media (max-height:500px) and (min-aspect-ratio:4/5){
+  #stage{--fw:min(97vw,calc(66vh * 1920 / 1080));--fy:1vh}
+  #clock,#loc{border-width:6px 7px 9px 8px;top:calc(var(--fy) + var(--fh) * var(--it) + 8px)}
+  #clock{right:calc(var(--fx) + var(--fw) * (1 - var(--il) - var(--iw)) + 8px)}
+  #loc{left:calc(var(--fx) + var(--fw) * var(--il) + 8px)}
+  #clock .t{font-size:18px}#clock .r{font-size:11px!important}
+  #loc b,#loc i{font-size:12px!important}
+  #sub{left:3vw;width:94vw;top:calc(var(--fy) + var(--fh) + 4px)}
+  #sub span{padding:10px 16px 12px;font-size:16px;line-height:1.5;min-height:0}
+  #sub span::after{bottom:8px;right:12px;font-size:12px}
+  #sub .face{display:none}
+  #sub em{left:12px;top:-22px;padding:4px 10px 3px;font-size:13px}
+  #ov.choice .panel:not(.play){left:50%;width:min(640px,94vw);transform:translateX(-50%);top:auto;bottom:2vh}
+  #ov.choice .win{padding:14px 16px 12px;gap:8px}
+  #ov.choice .win h2{font-size:16px}
+  #ov.choice .opt{min-height:44px!important;padding:8px 12px 9px 40px!important}
+  #wait span{font-size:12px}#wait b{font-size:22px}
+  .win.talk{top:auto;bottom:4vh}
+}
 </style>
 </head>
 <body>
